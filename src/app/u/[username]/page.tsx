@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Star, BookOpen, GraduationCap } from "lucide-react";
+import { Star, BookOpen, GraduationCap, MapPin } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +17,7 @@ export default async function PublicProfilePage({
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, username, full_name, bio, avatar_url, created_at")
+    .select("id, username, full_name, bio, avatar_url, is_demo, created_at, areas(name, zone)")
     .eq("username", username)
     .eq("is_banned", false)
     .maybeSingle();
@@ -55,6 +55,9 @@ export default async function PublicProfilePage({
   const offerings = offeringsRes.data ?? [];
   const rating = ratingRes.data;
 
+  const areaRel = (profile as { areas?: { name: string; zone: string } | { name: string; zone: string }[] | null }).areas;
+  const areaObj = Array.isArray(areaRel) ? areaRel[0] : areaRel;
+
   const initials = profile.full_name
     ? profile.full_name.split(" ").map((n: string) => n[0]).join("").toUpperCase().slice(0, 2)
     : profile.username[0].toUpperCase();
@@ -69,10 +72,23 @@ export default async function PublicProfilePage({
           </AvatarFallback>
         </Avatar>
         <div>
-          <h1 className="text-2xl font-semibold">
-            {profile.full_name ?? profile.username}
-          </h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-2xl font-semibold">
+              {profile.full_name ?? profile.username}
+            </h1>
+            {profile.is_demo && (
+              <Badge variant="secondary" className="text-[11px]">
+                Demo
+              </Badge>
+            )}
+          </div>
           <p className="text-sm text-foreground/70">@{profile.username}</p>
+          {areaObj && (
+            <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-foreground/75">
+              <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              {areaObj.name}
+            </p>
+          )}
           {rating && Number(rating.review_count) > 0 && (
             <div className="mt-1 inline-flex items-center gap-1.5 text-sm">
               <Star className="h-4 w-4 fill-highlight text-highlight" />

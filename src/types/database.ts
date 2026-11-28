@@ -28,12 +28,19 @@ export interface AppSetting {
   description: string | null;
 }
 
+export interface Area {
+  id: string;
+  name: string;
+  zone: string;
+}
+
 export interface Profile {
   id: string;
   username: string;
   full_name: string | null;
   bio: string | null;
   avatar_url: string | null;
+  area_id: string | null;
   role: UserRole;
   is_banned: boolean;
   is_demo: boolean;
@@ -80,6 +87,7 @@ export interface Booking {
   status: BookingStatus;
   scheduled_at: string;
   meeting_room: string | null;
+  meeting_url: string | null;
   credits: number;
   teacher_confirmed: boolean;
   learner_confirmed: boolean;

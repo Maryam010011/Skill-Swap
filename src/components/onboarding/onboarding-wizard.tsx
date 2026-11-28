@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { Check, Lock, Search, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
-import type { Profile, ProfilePrivate, Skill, SkillLevel } from "@/types/database";
+import type { Area, Profile, ProfilePrivate, Skill, SkillLevel } from "@/types/database";
+import { AreaSelect } from "@/components/ui/area-select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -24,6 +25,7 @@ interface OnboardingWizardProps {
   profile: Profile;
   privateData: ProfilePrivate | null;
   skills: Skill[];
+  areas: Area[];
   initialTeach: Array<{ skill_id: string; level: SkillLevel | null }>;
   initialLearn: Array<{ skill_id: string; level: SkillLevel | null }>;
 }
@@ -35,6 +37,7 @@ export function OnboardingWizard({
   profile,
   privateData,
   skills,
+  areas,
   initialTeach,
   initialLearn,
 }: OnboardingWizardProps) {
@@ -47,6 +50,7 @@ export function OnboardingWizard({
     "idle" | "checking" | "available" | "taken" | "invalid"
   >("available");
   const [bio, setBio] = React.useState(profile.bio ?? "");
+  const [areaId, setAreaId] = React.useState(profile.area_id ?? "");
   const [phone, setPhone] = React.useState(privateData?.phone ?? "");
   const [contactNote, setContactNote] = React.useState(
     privateData?.contact_note ?? ""
@@ -167,6 +171,7 @@ export function OnboardingWizard({
         .update({
           username: username.trim().toLowerCase(),
           bio: bio.trim() || null,
+          area_id: areaId || null,
           onboarded: true,
         })
         .eq("id", profile.id);
@@ -326,6 +331,21 @@ export function OnboardingWizard({
                 rows={3}
                 placeholder="Tell members what you enjoy teaching or learning..."
               />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="onboard-area">Area / Sector (optional)</Label>
+              <AreaSelect
+                id="onboard-area"
+                areas={areas}
+                value={areaId}
+                onChange={setAreaId}
+                placeholder="Select your area in Islamabad / Rawalpindi"
+                emptyLabel="Prefer not to say"
+              />
+              <p className="text-xs text-foreground/70">
+                Only the area name is shown publicly — never a street address.
+              </p>
             </div>
 
             <div className="rounded-xl border border-border/60 bg-secondary/50 p-4 space-y-4">

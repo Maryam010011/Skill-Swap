@@ -63,6 +63,7 @@ export function SessionRoomView({
           const updated = payload.new as {
             status: BookingStatus;
             meeting_room: string | null;
+            meeting_url: string | null;
             teacher_confirmed: boolean;
             learner_confirmed: boolean;
           };
@@ -70,6 +71,7 @@ export function SessionRoomView({
             ...prev,
             status: updated.status,
             meeting_room: updated.meeting_room,
+            meeting_url: updated.meeting_url,
             teacher_confirmed: updated.teacher_confirmed,
             learner_confirmed: updated.learner_confirmed,
           }));

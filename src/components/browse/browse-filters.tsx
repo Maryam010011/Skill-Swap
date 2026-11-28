@@ -11,23 +11,28 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { Skill } from "@/types/database";
+import { AreaSelect } from "@/components/ui/area-select";
+import type { Area, Skill } from "@/types/database";
 
 interface BrowseFiltersProps {
   categories: string[];
   skills: Skill[];
+  areas: Area[];
   defaultQ: string;
   defaultCategory: string;
   defaultSkill: string;
+  defaultArea: string;
   defaultSort: string;
 }
 
 export function BrowseFilters({
   categories,
   skills,
+  areas,
   defaultQ,
   defaultCategory,
   defaultSkill,
+  defaultArea,
   defaultSort,
 }: BrowseFiltersProps) {
   const router = useRouter();
@@ -35,14 +40,16 @@ export function BrowseFilters({
   const [q, setQ] = React.useState(defaultQ);
   const [category, setCategory] = React.useState(defaultCategory || "all");
   const [skill, setSkill] = React.useState(defaultSkill || "all");
+  const [area, setArea] = React.useState(defaultArea || "");
   const [sort, setSort] = React.useState(defaultSort || "newest");
 
   function navigate(overrides: Record<string, string>) {
     const params = new URLSearchParams();
-    const vals = { q, category, skill, sort, ...overrides };
+    const vals = { q, category, skill, area, sort, ...overrides };
     if (vals.q) params.set("q", vals.q);
     if (vals.category && vals.category !== "all") params.set("category", vals.category);
     if (vals.skill && vals.skill !== "all") params.set("skill", vals.skill);
+    if (vals.area) params.set("area", vals.area);
     if (vals.sort && vals.sort !== "newest") params.set("sort", vals.sort);
     router.push(`${pathname}?${params.toString()}`);
   }
@@ -114,6 +121,18 @@ export function BrowseFilters({
           ))}
         </SelectContent>
       </Select>
+
+      <AreaSelect
+        areas={areas}
+        value={area}
+        onChange={(nextArea) => {
+          setArea(nextArea);
+          navigate({ area: nextArea });
+        }}
+        placeholder="All areas"
+        emptyLabel="All areas"
+        className="w-52"
+      />
 
       <Select
         value={sort}

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Check, X, Ban, ExternalLink } from "lucide-react";
+import { Check, X, Ban, ExternalLink, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -150,10 +150,12 @@ export function BookingCard({
         {isTeacher && booking.status === "requested" && (
           <>
             <Button size="sm" onClick={handleAccept} disabled={busy} className="gap-1.5">
-              <Check className="h-3.5 w-3.5" /> Accept
+              {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
+              {busy ? "Accepting..." : "Accept"}
             </Button>
             <Button size="sm" variant="destructive" onClick={handleDecline} disabled={busy} className="gap-1.5">
-              <X className="h-3.5 w-3.5" /> Decline
+              {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <X className="h-3.5 w-3.5" />}
+              {busy ? "Declining..." : "Decline"}
             </Button>
           </>
         )}
@@ -199,7 +201,8 @@ export function BookingCard({
         {/* Both: confirm completion */}
         {booking.status === "accepted" && (
           <Button size="sm" variant="secondary" onClick={handleConfirm} disabled={busy} className="gap-1.5">
-            <Check className="h-3.5 w-3.5" /> Mark as completed
+            {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
+            {busy ? "Saving..." : "Mark as completed"}
           </Button>
         )}
 

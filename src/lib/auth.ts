@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { Profile, UserRole } from "@/types/database";
@@ -9,7 +10,7 @@ export interface CurrentUser {
   role: UserRole;
 }
 
-export async function getCurrentUser(): Promise<CurrentUser | null> {
+export const getCurrentUser = cache(async function getCurrentUser(): Promise<CurrentUser | null> {
   if (
     !process.env.NEXT_PUBLIC_SUPABASE_URL ||
     !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -28,7 +29,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("*")
+    .select("id, username, full_name, bio, avatar_url, area_id, role, is_banned, is_demo, onboarded, created_at")
     .eq("id", user.id)
     .single();
 
@@ -41,7 +42,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     profile: profile as Profile,
     role: (profile as Profile).role,
   };
-}
+});
 
 export async function requireOnboardedUser(): Promise<CurrentUser> {
   const current = await getCurrentUser();

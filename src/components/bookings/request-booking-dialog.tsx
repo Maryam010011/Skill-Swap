@@ -27,7 +27,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Coins } from "lucide-react";
+import { Coins, Loader2 } from "lucide-react";
 
 const bookingSchema = z.object({
   scheduledDate: z.string().min(1, "Please select a date"),
@@ -228,9 +228,12 @@ export function RequestBookingDialog({
 
               <Button
                 type="submit"
-                className="w-full"
+                className="w-full gap-2"
                 disabled={!canAfford || form.formState.isSubmitting}
               >
+                {form.formState.isSubmitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : null}
                 {form.formState.isSubmitting
                   ? "Requesting..."
                   : `Request for ${sessionCost} credit`}

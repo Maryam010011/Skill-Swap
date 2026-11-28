@@ -10,6 +10,7 @@ import {
   User as UserIcon,
   LayoutDashboard,
   Calendar,
+  Settings,
   LogOut,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -289,6 +290,15 @@ export function Navbar({
                     >
                       <Coins className="h-4 w-4" />
                       Credit history
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Link
+                      href="/settings"
+                      className="flex w-full items-center gap-2 text-foreground no-underline"
+                    >
+                      <Settings className="h-4 w-4" />
+                      Settings
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />

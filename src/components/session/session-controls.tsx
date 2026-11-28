@@ -10,6 +10,7 @@ import {
   Clock,
   AlertTriangle,
   Star,
+  Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
@@ -31,17 +32,49 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import type { BookingStatus } from "@/types/database";
 
 export interface SessionBookingState {
   id: string;
   status: BookingStatus;
   meeting_room: string | null;
+  meeting_url: string | null;
   credits: number;
   teacher_id: string;
   learner_id: string;
   teacher_confirmed: boolean;
   learner_confirmed: boolean;
+}
+
+function validateMeetingUrl(raw: string): { valid: true; url: string } | { valid: false; error: string } {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return { valid: false, error: "Please enter a meeting link." };
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return { valid: false, error: "Please enter a valid URL." };
+  }
+  if (parsed.protocol !== "https:") {
+    return { valid: false, error: "Meeting link must start with https://." };
+  }
+  const host = parsed.hostname.toLowerCase();
+  const allowed =
+    host === "meet.google.com" ||
+    host === "zoom.us" ||
+    host.endsWith(".zoom.us") ||
+    host === "meet.jit.si";
+  if (!allowed) {
+    return {
+      valid: false,
+      error: "Only meet.google.com, zoom.us, or meet.jit.si links are allowed.",
+    };
+  }
+  return { valid: true, url: parsed.toString() };
 }
 
 interface SessionControlsProps {
@@ -64,6 +97,19 @@ export function SessionControls({
   const [reportReason, setReportReason] = React.useState("");
   const [reporting, setReporting] = React.useState(false);
 
+  // Custom meeting URL fallback state (teacher only)
+  const [prevMeetingUrl, setPrevMeetingUrl] = React.useState(booking.meeting_url);
+  const [customUrlInput, setCustomUrlInput] = React.useState(
+    booking.meeting_url ?? ""
+  );
+  const [savingUrl, setSavingUrl] = React.useState(false);
+  const [urlError, setUrlError] = React.useState<string | null>(null);
+
+  if (booking.meeting_url !== prevMeetingUrl) {
+    setPrevMeetingUrl(booking.meeting_url);
+    setCustomUrlInput(booking.meeting_url ?? "");
+  }
+
   // Rating state
   const [hasReviewed, setHasReviewed] = React.useState(initialHasReviewed);
   const [rating, setRating] = React.useState<number>(5);
@@ -83,16 +129,65 @@ export function SessionControls({
   const jitsiUrl = booking.meeting_room
     ? `https://meet.jit.si/${booking.meeting_room}`
     : null;
+  const customUrl = booking.meeting_url?.trim() || null;
+  const callUrl = customUrl ?? jitsiUrl;
 
   async function handleCopyLink() {
-    if (!jitsiUrl) return;
+    if (!callUrl) return;
     try {
-      await navigator.clipboard.writeText(jitsiUrl);
+      await navigator.clipboard.writeText(callUrl);
       setCopied(true);
       toast.success("Meeting link copied");
       setTimeout(() => setCopied(false), 2000);
     } catch {
       toast.error("Could not copy link");
+    }
+  }
+
+  async function handleSaveCustomUrl(e: React.FormEvent) {
+    e.preventDefault();
+    const check = validateMeetingUrl(customUrlInput);
+    if (!check.valid) {
+      setUrlError(check.error);
+      return;
+    }
+    setUrlError(null);
+    setSavingUrl(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase
+        .from("bookings")
+        .update({ meeting_url: check.url })
+        .eq("id", booking.id);
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
+      toast.success("Meeting link updated!");
+      router.refresh();
+    } finally {
+      setSavingUrl(false);
+    }
+  }
+
+  async function handleClearCustomUrl() {
+    setUrlError(null);
+    setSavingUrl(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase
+        .from("bookings")
+        .update({ meeting_url: null })
+        .eq("id", booking.id);
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
+      setCustomUrlInput("");
+      toast.success("Reverted to default Jitsi room.");
+      router.refresh();
+    } finally {
+      setSavingUrl(false);
     }
   }
 
@@ -176,45 +271,106 @@ export function SessionControls({
   return (
     <div className="space-y-5">
       {/* Join video call card */}
-      {jitsiUrl && !isCompleted && (
+      {(callUrl || isTeacher) && !isCompleted && (
         <Card>
           <CardHeader>
             <CardTitle className="text-lg">Join video call</CardTitle>
             <CardDescription className="text-foreground/75">
-              Opens in a new tab. This room link is private to the two participants.
+              {customUrl
+                ? "Using the teacher's custom meeting link. Opens in a new tab."
+                : "Opens in a new tab. This room link is private to the two participants."}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <a
-              href={jitsiUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block no-underline"
-            >
-              <Button size="lg" className="w-full gap-2">
-                <Video className="h-4 w-4" />
-                Join video call
-              </Button>
-            </a>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="w-full gap-1.5"
-              onClick={() => void handleCopyLink()}
-            >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5" />
-                  Copied link
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" />
-                  Copy room link
-                </>
-              )}
-            </Button>
+            {callUrl && (
+              <>
+                <a
+                  href={callUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block no-underline"
+                >
+                  <Button size="lg" className="w-full gap-2">
+                    <Video className="h-4 w-4" />
+                    Join video call
+                  </Button>
+                </a>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="w-full gap-1.5"
+                  onClick={() => void handleCopyLink()}
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" />
+                      Copied link
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      Copy room link
+                    </>
+                  )}
+                </Button>
+              </>
+            )}
+
+            {isTeacher && (
+              <form
+                onSubmit={handleSaveCustomUrl}
+                className="mt-2 space-y-2 border-t border-border/50 pt-3"
+              >
+                <Label htmlFor="custom-meeting-url" className="text-xs font-medium">
+                  Use my own meeting link
+                </Label>
+                <div className="flex gap-2">
+                  <Input
+                    id="custom-meeting-url"
+                    type="url"
+                    value={customUrlInput}
+                    onChange={(e) => {
+                      setCustomUrlInput(e.target.value);
+                      if (urlError) setUrlError(null);
+                    }}
+                    placeholder="https://meet.google.com/..."
+                    disabled={savingUrl}
+                    className="h-9 text-xs"
+                  />
+                  <Button
+                    type="submit"
+                    size="sm"
+                    variant="secondary"
+                    disabled={savingUrl}
+                    className="shrink-0 gap-1.5"
+                  >
+                    {savingUrl ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : null}
+                    {savingUrl ? "Saving..." : "Save"}
+                  </Button>
+                </div>
+                {urlError && (
+                  <p className="text-xs text-destructive">{urlError}</p>
+                )}
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] text-foreground/65">
+                    Supports Google Meet, Zoom, or Jitsi links.
+                  </p>
+                  {customUrl && (
+                    <button
+                      type="button"
+                      onClick={() => void handleClearCustomUrl()}
+                      disabled={savingUrl}
+                      className="text-[11px] font-medium text-primary hover:underline disabled:opacity-50"
+                    >
+                      Use Jitsi instead
+                    </button>
+                  )}
+                </div>
+              </form>
+            )}
           </CardContent>
         </Card>
       )}
@@ -273,8 +429,12 @@ export function SessionControls({
                   disabled={confirming}
                   onClick={() => void handleConfirmCompletion()}
                 >
-                  <CheckCircle2 className="h-4 w-4" />
-                  {confirming ? "Confirming..." : "Mark as completed"}
+                  {confirming ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <CheckCircle2 className="h-4 w-4" />
+                  )}
+                  {confirming ? "Saving..." : "Mark as completed"}
                 </Button>
               )}
 
@@ -319,6 +479,9 @@ export function SessionControls({
                         onClick={() => void handleReport()}
                         disabled={reporting}
                       >
+                        {reporting ? (
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        ) : null}
                         {reporting ? "Submitting..." : "Submit report"}
                       </Button>
                     </DialogFooter>
@@ -392,9 +555,12 @@ export function SessionControls({
 
                 <Button
                   type="submit"
-                  className="w-full"
+                  className="w-full gap-2"
                   disabled={submittingReview}
                 >
+                  {submittingReview ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : null}
                   {submittingReview ? "Submitting..." : "Submit review"}
                 </Button>
               </form>

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Clock, Star, BookOpen } from "lucide-react";
+import { Clock, Star, BookOpen, MapPin } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth";
 import { getAppSettings } from "@/lib/credits";
@@ -10,7 +10,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { BrowseFilters } from "@/components/browse/browse-filters";
-import type { Skill } from "@/types/database";
+import type { Area, Skill } from "@/types/database";
 
 const PAGE_SIZE = 12;
 
@@ -19,6 +19,7 @@ interface BrowsePageProps {
     q?: string;
     category?: string;
     skill?: string;
+    area?: string;
     sort?: string;
     page?: string;
   }>;
@@ -28,6 +29,7 @@ async function OfferingsGrid({
   q,
   category,
   skill,
+  area,
   sort,
   page,
   currentUserId,
@@ -36,6 +38,7 @@ async function OfferingsGrid({
   q: string;
   category: string;
   skill: string;
+  area: string;
   sort: string;
   page: number;
   currentUserId: string | null;
@@ -43,16 +46,15 @@ async function OfferingsGrid({
 }) {
   const supabase = await createClient();
 
+  const skillJoin = category ? "skills!inner(id, name, category)" : "skills(id, name, category)";
+  const teacherJoin = area
+    ? "teacher:profiles!teacher_id!inner(id, username, full_name, is_demo, area_id, areas(name, zone))"
+    : "teacher:profiles!teacher_id(id, username, full_name, is_demo, area_id, areas(name, zone))";
+
   let query = supabase
     .from("offerings")
     .select(
-      category
-        ? `id, title, duration_minutes, created_at, teacher_id,
-           skills!inner(id, name, category),
-           teacher:profiles!teacher_id(id, username, full_name)`
-        : `id, title, duration_minutes, created_at, teacher_id,
-           skills(id, name, category),
-           teacher:profiles!teacher_id(id, username, full_name)`,
+      `id, title, duration_minutes, created_at, teacher_id, ${skillJoin}, ${teacherJoin}`,
       { count: "exact" }
     )
     .eq("status", "active");
@@ -65,6 +67,9 @@ async function OfferingsGrid({
   }
   if (skill) {
     query = query.eq("skill_id", skill);
+  }
+  if (area) {
+    query = query.eq("teacher.area_id", area);
   }
   if (q) {
     query = query.ilike("title", `%${q}%`);
@@ -136,6 +141,8 @@ async function OfferingsGrid({
           const skillObj = Array.isArray(offering.skills)
             ? offering.skills[0]
             : offering.skills;
+          const areaRel = (teacher as { areas?: { name: string } | { name: string }[] | null } | null)?.areas;
+          const areaObj = Array.isArray(areaRel) ? areaRel[0] : areaRel;
           const rating = ratingMap.get(offering.teacher_id as string);
 
           const initials = teacher?.full_name
@@ -158,9 +165,16 @@ async function OfferingsGrid({
                         </AvatarFallback>
                       </Avatar>
                       <div>
-                        <p className="text-sm font-medium text-foreground">
-                          {teacher?.full_name ?? teacher?.username}
-                        </p>
+                        <div className="flex items-center gap-1.5">
+                          <p className="text-sm font-medium text-foreground">
+                            {teacher?.full_name ?? teacher?.username}
+                          </p>
+                          {teacher?.is_demo && (
+                            <Badge variant="secondary" className="px-1.5 py-0 text-[10px]">
+                              Demo
+                            </Badge>
+                          )}
+                        </div>
                         <p className="text-xs text-foreground/70">
                           @{teacher?.username}
                         </p>
@@ -186,6 +200,12 @@ async function OfferingsGrid({
                         {skillObj.name}
                       </Badge>
                     )}
+                    {areaObj && (
+                      <Badge variant="outline" className="gap-1 text-xs font-normal text-foreground/80">
+                        <MapPin className="h-3 w-3 text-primary" aria-hidden="true" />
+                        {areaObj.name}
+                      </Badge>
+                    )}
                   </div>
                   <div className="flex items-center justify-between text-xs text-foreground/70">
                     <span className="inline-flex items-center gap-1">
@@ -208,7 +228,7 @@ async function OfferingsGrid({
         <div className="flex items-center justify-center gap-2 pt-2">
           {page > 1 && (
             <Link
-              href={`/browse?q=${q}&category=${category}&skill=${skill}&sort=${sort}&page=${page - 1}`}
+              href={`/browse?q=${encodeURIComponent(q)}&category=${encodeURIComponent(category)}&skill=${encodeURIComponent(skill)}&area=${encodeURIComponent(area)}&sort=${encodeURIComponent(sort)}&page=${page - 1}`}
               className="no-underline"
             >
               <Button variant="outline" size="sm">
@@ -221,7 +241,7 @@ async function OfferingsGrid({
           </span>
           {page < totalPages && (
             <Link
-              href={`/browse?q=${q}&category=${category}&skill=${skill}&sort=${sort}&page=${page + 1}`}
+              href={`/browse?q=${encodeURIComponent(q)}&category=${encodeURIComponent(category)}&skill=${encodeURIComponent(skill)}&area=${encodeURIComponent(area)}&sort=${encodeURIComponent(sort)}&page=${page + 1}`}
               className="no-underline"
             >
               <Button variant="outline" size="sm">
@@ -268,6 +288,7 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
   const q = sp.q ?? "";
   const category = sp.category ?? "";
   const skill = sp.skill ?? "";
+  const area = sp.area ?? "";
   const sort = sp.sort ?? "newest";
   const page = Math.max(1, parseInt(sp.page ?? "1", 10));
 
@@ -277,13 +298,22 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
     getAppSettings(),
   ]);
 
-  const { data: skills } = await supabase
-    .from("skills")
-    .select("id, name, category")
-    .order("category")
-    .order("name");
+  const [skillsRes, areasRes] = await Promise.all([
+    supabase
+      .from("skills")
+      .select("id, name, category")
+      .order("category")
+      .order("name"),
+    supabase
+      .from("areas")
+      .select("id, name, zone")
+      .order("zone")
+      .order("name"),
+  ]);
 
-  const categories = [...new Set((skills as Skill[] ?? []).map((s) => s.category))].sort();
+  const skills = (skillsRes.data as Skill[]) ?? [];
+  const areas = (areasRes.data as Area[]) ?? [];
+  const categories = [...new Set(skills.map((s) => s.category))].sort();
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -301,10 +331,12 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
 
       <BrowseFilters
         categories={categories}
-        skills={(skills as Skill[]) ?? []}
+        skills={skills}
+        areas={areas}
         defaultQ={q}
         defaultCategory={category}
         defaultSkill={skill}
+        defaultArea={area}
         defaultSort={sort}
       />
 
@@ -313,6 +345,7 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
           q={q}
           category={category}
           skill={skill}
+          area={area}
           sort={sort}
           page={page}
           currentUserId={current?.authUser.id ?? null}

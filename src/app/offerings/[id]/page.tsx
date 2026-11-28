@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Clock, Star, BookOpen } from "lucide-react";
+import { Clock, Star, BookOpen, MapPin } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth";
 import { getAppSettings } from "@/lib/credits";
@@ -21,7 +21,7 @@ export default async function OfferingDetailPage({
   const { data: offering } = await supabase
     .from("offerings")
     .select(
-      "*, skills(name, category), profiles(id, username, full_name, bio, avatar_url)"
+      "*, skills(name, category), profiles(id, username, full_name, bio, avatar_url, is_demo, areas(name, zone))"
     )
     .eq("id", id)
     .single();
@@ -83,6 +83,11 @@ export default async function OfferingDetailPage({
               <Badge variant="secondary" className="bg-secondary text-foreground">
                 {skill?.name}
               </Badge>
+              {teacher?.is_demo && (
+                <Badge variant="secondary" className="text-[11px]">
+                  Demo
+                </Badge>
+              )}
             </div>
             <h1 className="text-3xl font-semibold">{offering.title as string}</h1>
             <div className="mt-2 flex items-center gap-4 text-sm text-foreground/75">
@@ -166,6 +171,17 @@ export default async function OfferingDetailPage({
                     {teacher?.full_name ?? teacher?.username}
                   </Link>
                   <p className="text-xs text-foreground/70">@{teacher?.username}</p>
+                  {(() => {
+                    const areaRel = (teacher as { areas?: { name: string } | { name: string }[] | null } | null)?.areas;
+                    const areaObj = Array.isArray(areaRel) ? areaRel[0] : areaRel;
+                    if (!areaObj) return null;
+                    return (
+                      <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-foreground/75">
+                        <MapPin className="h-3 w-3 text-primary" aria-hidden="true" />
+                        {areaObj.name}
+                      </p>
+                    );
+                  })()}
                 </div>
               </div>
 

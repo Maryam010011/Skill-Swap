@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Coins, Plus, Search, Calendar, BookOpen, GraduationCap } from "lucide-react";
 import { format } from "date-fns";
+import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { requireOnboardedUser } from "@/lib/auth";
 import { getAppSettings, getUserCreditBalance } from "@/lib/credits";
@@ -13,7 +14,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { DailyCreditToast } from "@/components/dashboard/daily-credit-toast";
 import {
   MyOfferingsList,
   type DashboardOfferingItem,
@@ -23,11 +23,20 @@ export default async function DashboardPage() {
   const { authUser, profile } = await requireOnboardedUser();
   const supabase = await createClient();
 
-  const previousBalance = await getUserCreditBalance(authUser.id);
-  const { data: claimedBalance } = await supabase.rpc("claim_daily_credit");
-  const balance =
-    typeof claimedBalance === "number" ? claimedBalance : previousBalance;
-  const dailyCreditGranted = Math.max(0, balance - previousBalance);
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const cookieStore = await cookies();
+  const claimedCookie = cookieStore.get("daily_credit_claimed");
+  if (!claimedCookie || claimedCookie.value !== todayStr) {
+    await supabase.rpc("claim_daily_credit");
+    cookieStore.set("daily_credit_claimed", todayStr, {
+      maxAge: 86400,
+      path: "/",
+      httpOnly: true,
+      sameSite: "lax",
+    });
+  }
+
+  const balance = await getUserCreditBalance(authUser.id);
 
   const [settings, userSkillsRes, offeringsRes, bookingsRes] = await Promise.all([
     getAppSettings(),
@@ -78,8 +87,6 @@ export default async function DashboardPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
-      <DailyCreditToast granted={dailyCreditGranted} />
-
       {/* Header & CTAs */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>

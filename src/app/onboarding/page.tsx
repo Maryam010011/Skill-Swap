@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth";
 import { OnboardingWizard } from "@/components/onboarding/onboarding-wizard";
-import type { ProfilePrivate, Skill, SkillLevel } from "@/types/database";
+import type { Area, ProfilePrivate, Skill, SkillLevel } from "@/types/database";
 
 export default async function OnboardingPage() {
   const current = await getCurrentUser();
@@ -18,7 +18,7 @@ export default async function OnboardingPage() {
 
   const supabase = await createClient();
 
-  const [privateRes, skillsRes, userSkillsRes] = await Promise.all([
+  const [privateRes, skillsRes, userSkillsRes, areasRes] = await Promise.all([
     supabase
       .from("profile_private")
       .select("*")
@@ -29,6 +29,7 @@ export default async function OnboardingPage() {
       .from("user_skills")
       .select("skill_id, kind, level")
       .eq("user_id", current.authUser.id),
+    supabase.from("areas").select("id, name, zone").order("zone").order("name"),
   ]);
 
   const userSkills = userSkillsRes.data ?? [];
@@ -50,6 +51,7 @@ export default async function OnboardingPage() {
       profile={current.profile}
       privateData={(privateRes.data as ProfilePrivate | null) ?? null}
       skills={(skillsRes.data as Skill[]) ?? []}
+      areas={(areasRes.data as Area[]) ?? []}
       initialTeach={initialTeach}
       initialLearn={initialLearn}
     />

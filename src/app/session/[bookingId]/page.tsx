@@ -54,7 +54,7 @@ export default async function SessionRoomPage({
     .from("bookings")
     .select(
       `
-      id, status, scheduled_at, meeting_room, credits,
+      id, status, scheduled_at, meeting_room, meeting_url, credits,
       teacher_id, learner_id, teacher_confirmed, learner_confirmed,
       offerings(title, skills(name)),
       teacher:profiles!teacher_id(id, username, full_name),
@@ -143,6 +143,7 @@ export default async function SessionRoomPage({
         status,
         scheduled_at: booking.scheduled_at as string,
         meeting_room: (booking.meeting_room as string | null) ?? null,
+        meeting_url: (booking.meeting_url as string | null) ?? null,
         credits: booking.credits as number,
         teacher_id: booking.teacher_id as string,
         learner_id: booking.learner_id as string,
