@@ -1,10 +1,31 @@
 {
-  "timings": {},
-  "jitsiReport": "Not run",
+  "timings": {
+    "browse": 1627,
+    "dashboard": 1160,
+    "bookings": 955,
+    "session": 1016
+  },
+  "jitsiReport": "Prejoin screen loaded on meet.jit.si without immediate login wall.",
   "collector": {
-    "consoleErrors": [],
+    "consoleErrors": [
+      "[learner] Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
     "pageErrors": [],
-    "failedRequests": [],
+    "failedRequests": [
+      "[learner] GET http://127.0.0.1:3000/dashboard?_rsc=hQPaUJMU-l01qLoJ (net::ERR_ABORTED)",
+      "[teacher] GET http://127.0.0.1:3000/session/94ac63a0-eaac-4be9-b814-394906e8e168?_rsc=OiCmAP7h_DyxjzKx (net::ERR_ABORTED)",
+      "[learner] GET http://127.0.0.1:3000/dashboard?_rsc=a3XBKq2VdVAxjKaA (net::ERR_ABORTED)",
+      "[learner] GET http://127.0.0.1:3000/credits?_rsc=90k9OYIwHICKIkDC (net::ERR_ABORTED)",
+      "[learner] GET http://127.0.0.1:3000/signup?_rsc=we3ubxF55xroP6U0 (net::ERR_ABORTED)",
+      "[learner] GET http://127.0.0.1:3000/offerings/new?_rsc=IYUEdB2sD-x4fzsa (net::ERR_ABORTED)",
+      "[learner] GET http://127.0.0.1:3000/?_rsc=IYUEdB2sD-x4fzsa (net::ERR_ABORTED)",
+      "[learner] GET http://127.0.0.1:3000/how-it-works?_rsc=IYUEdB2sD-x4fzsa (net::ERR_ABORTED)",
+      "[learner] GET http://127.0.0.1:3000/bookings?_rsc=AXUQ_UVXln204h5a (net::ERR_ABORTED)",
+      "[learner] GET http://127.0.0.1:3000/browse?_rsc=SBSHKYVKyMrhztyj (net::ERR_ABORTED)",
+      "[learner] GET http://127.0.0.1:3000/how-it-works?_rsc=1LvxGivofbegsU7L (net::ERR_ABORTED)",
+      "[learner] GET http://127.0.0.1:3000/dashboard?_rsc=wNUZkhDtTISAvVSE (net::ERR_ABORTED)",
+      "[learner] GET http://127.0.0.1:3000/credits?_rsc=3g5-Iawme0h6ZN6O (net::ERR_ABORTED)"
+    ],
     "serverErrors": []
   }
 }

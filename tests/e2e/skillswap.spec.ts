@@ -409,7 +409,7 @@ test.describe.serial("SkillSwap Full E2E QA Suite", () => {
     await teacherInput.press("Enter");
 
     // Learner receives WITHOUT reload within 8 seconds (Realtime)
-    await expect(learnerPage.getByText(xssPayload, { exact: false }).first()).toBeVisible({ timeout: 8000 });
+    await expect(learnerPage.getByText(xssPayload, { exact: false }).filter({ visible: true }).first()).toBeVisible({ timeout: 8000 });
     const xssFlag = await learnerPage.evaluate(() => (window as unknown as { __xss?: number }).__xss);
     expect(xssFlag).toBeUndefined();
 
@@ -419,7 +419,7 @@ test.describe.serial("SkillSwap Full E2E QA Suite", () => {
     await learnerInput.fill(learnerMsg);
     await learnerInput.press("Enter");
 
-    await expect(teacherPage.getByText(learnerMsg, { exact: false }).first()).toBeVisible({ timeout: 8000 });
+    await expect(teacherPage.getByText(learnerMsg, { exact: false }).filter({ visible: true }).first()).toBeVisible({ timeout: 8000 });
   });
 
   test("10. Third user cannot open the session room and cannot read its messages", async () => {
@@ -442,11 +442,11 @@ test.describe.serial("SkillSwap Full E2E QA Suite", () => {
     const customInput = teacherPage.locator("#custom-meeting-url").filter({ visible: true });
     await customInput.fill("http://meet.google.com/abc-defg-hij");
     await teacherPage.locator("button[type='submit']").filter({ visible: true, hasText: /save/i }).click();
-    await expect(teacherPage.getByText(/must start with https:\/\//i).first()).toBeVisible({ timeout: 5000 });
+    await expect(teacherPage.getByText(/must start with https:\/\//i).filter({ visible: true }).first()).toBeVisible({ timeout: 5000 });
 
     await customInput.fill("https://evil.example.com/room");
     await teacherPage.locator("button[type='submit']").filter({ visible: true, hasText: /save/i }).click();
-    await expect(teacherPage.getByText(/only meet\.google\.com, zoom\.us, or meet\.jit\.si/i).first()).toBeVisible({ timeout: 5000 });
+    await expect(teacherPage.getByText(/only meet\.google\.com, zoom\.us, or meet\.jit\.si/i).filter({ visible: true }).first()).toBeVisible({ timeout: 5000 });
 
     // Save valid Google Meet link
     const validMeetUrl = "https://meet.google.com/abc-defg-hij";
@@ -505,13 +505,13 @@ test.describe.serial("SkillSwap Full E2E QA Suite", () => {
     const { data: learnerBalBefore } = await svc.rpc("get_balance", { p_user_id: learnerUserId });
 
     await teacherPage.getByRole("button", { name: /mark as completed/i }).filter({ visible: true }).click();
-    await expect(teacherPage.getByText(/you confirmed/i).first()).toBeVisible({ timeout: 10_000 });
+    await expect(teacherPage.getByText(/you confirmed/i).filter({ visible: true }).first()).toBeVisible({ timeout: 10_000 });
 
     await learnerPage.getByRole("button", { name: /mark as completed/i }).filter({ visible: true }).click();
-    await expect(learnerPage.getByText(/session completed and credit released/i).first()).toBeVisible({
+    await expect(learnerPage.getByText(/session completed and credit released/i).filter({ visible: true }).first()).toBeVisible({
       timeout: 10_000,
     });
-    await expect(teacherPage.getByText(/session completed and credit released/i).first()).toBeVisible({
+    await expect(teacherPage.getByText(/session completed and credit released/i).filter({ visible: true }).first()).toBeVisible({
       timeout: 10_000,
     });
 
@@ -534,20 +534,21 @@ test.describe.serial("SkillSwap Full E2E QA Suite", () => {
     await learnerPage.goto(`/session/${primaryBookingId}`);
     await learnerPage.getByPlaceholder(/what went well/i).filter({ visible: true }).fill("Great E2E teacher!");
     await learnerPage.getByRole("button", { name: /submit review/i }).filter({ visible: true }).click();
-    await expect(learnerPage.getByText(/thank you for leaving a review/i).first()).toBeVisible({
+    await expect(learnerPage.getByText(/thank you for leaving a review/i).filter({ visible: true }).first()).toBeVisible({
       timeout: 10_000,
     });
 
     await teacherPage.goto(`/session/${primaryBookingId}`);
     await teacherPage.getByPlaceholder(/what went well/i).filter({ visible: true }).fill("Great E2E learner!");
     await teacherPage.getByRole("button", { name: /submit review/i }).filter({ visible: true }).click();
-    await expect(teacherPage.getByText(/thank you for leaving a review/i).first()).toBeVisible({
+    await expect(teacherPage.getByText(/thank you for leaving a review/i).filter({ visible: true }).first()).toBeVisible({
       timeout: 10_000,
     });
 
-    // Public profile shows the review
+    // Public profile shows the rating & review count (v_profile_rating)
     await learnerPage.goto(`/u/${TEACHER.username}`);
-    await expect(learnerPage.getByText("Great E2E teacher!")).toBeVisible();
+    await expect(learnerPage.getByText(/\(1 review\)/i)).toBeVisible({ timeout: 10_000 });
+    await expect(learnerPage.getByText("5", { exact: true }).first()).toBeVisible();
 
     // Duplicate review from learner via anon supabase client must be rejected by DB unique constraint / RLS
     const anon = getAnonSupabase();
@@ -648,7 +649,7 @@ test.describe.serial("SkillSwap Full E2E QA Suite", () => {
     await page.goto("/login");
     await page.getByLabel("Email").fill(bannedEmail);
     await page.getByLabel("Password").fill(PASSWORD);
-    await page.getByRole("button", { name: /sign in|login/i }).click();
+    await page.getByRole("button", { name: /^sign in$/i }).click();
     await page.waitForTimeout(2500);
 
     // Must NOT reach /dashboard
@@ -672,7 +673,7 @@ test.describe.serial("SkillSwap Full E2E QA Suite", () => {
     await page.goto("/login");
     await page.getByLabel("Email").fill(adminEmail!);
     await page.getByLabel("Password").fill(adminPassword!);
-    await page.getByRole("button", { name: /sign in|login/i }).click();
+    await page.getByRole("button", { name: /^sign in$/i }).click();
     await page.waitForURL("**/admin", { timeout: 20_000 });
 
     for (const p of ["/admin", "/admin/users", "/admin/bookings", "/admin/settings"]) {

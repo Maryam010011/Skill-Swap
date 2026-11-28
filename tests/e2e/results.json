@@ -4,9 +4,7 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "D:\\Future\\Millinium\\Project\\Skill-Swap\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "--config=tests/e2e/playwright.config.ts",
-      "--grep",
-      "9\\. Session room chat"
+      "--config=tests/e2e/playwright.config.ts"
     ],
     "configFile": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\playwright.config.ts",
     "rootDir": "D:/Future/Millinium/Project/Skill-Swap/tests/e2e",
@@ -126,8 +124,8 @@
           "column": 15,
           "specs": [
             {
-              "title": "9. Session room chat works live in both directions without reload and renders HTML as plain text",
-              "ok": false,
+              "title": "1. Landing page loads, styled with teal primary button, counters visible, no console errors",
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -149,32 +147,13 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 16602,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/join video call/i).first()\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/join video call/i).first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/join video call/i).first()\u001b[22m\n",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/join video call/i).first()\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/join video call/i).first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/join video call/i).first()\u001b[22m\n\n    at D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts:401:69",
-                        "location": {
-                          "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
-                          "column": 69,
-                          "line": 401
-                        },
-                        "snippet": " \u001b[90m 399 |\u001b[39m     \u001b[36mawait\u001b[39m learnerPage\u001b[33m.\u001b[39mgoto(\u001b[32m`/session/${primaryBookingId}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 400 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 401 |\u001b[39m     \u001b[36mawait\u001b[39m expect(teacherPage\u001b[33m.\u001b[39mgetByText(\u001b[35m/join video call/i\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 402 |\u001b[39m     \u001b[36mawait\u001b[39m expect(learnerPage\u001b[33m.\u001b[39mgetByText(\u001b[35m/join video call/i\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 403 |\u001b[39m     \u001b[36mawait\u001b[39m saveShot(teacherPage\u001b[33m,\u001b[39m \u001b[32m\"11-session-room-teacher\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 404 |\u001b[39m"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
-                            "column": 69,
-                            "line": 401
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/join video call/i).first()\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/join video call/i).first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/join video call/i).first()\u001b[22m\n\n\n  399 |     await learnerPage.goto(`/session/${primaryBookingId}`);\n  400 |\n> 401 |     await expect(teacherPage.getByText(/join video call/i).first()).toBeVisible();\n      |                                                                     ^\n  402 |     await expect(learnerPage.getByText(/join video call/i).first()).toBeVisible();\n  403 |     await saveShot(teacherPage, \"11-session-room-teacher\");\n  404 |\n    at D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts:401:69"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 1549,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T16:39:29.961Z",
+                      "startTime": "2026-11-28T18:03:54.506Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -185,51 +164,1021 @@
                           }
                         }
                       ],
-                      "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "D:\\Future\\Millinium\\Project\\Skill-Swap\\test-results\\skillswap-SkillSwap-Full-E-6a3eb--renders-HTML-as-plain-text-chromium\\test-failed-1.png"
-                        },
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "D:\\Future\\Millinium\\Project\\Skill-Swap\\test-results\\skillswap-SkillSwap-Full-E-6a3eb--renders-HTML-as-plain-text-chromium\\test-failed-2.png"
-                        },
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "D:\\Future\\Millinium\\Project\\Skill-Swap\\test-results\\skillswap-SkillSwap-Full-E-6a3eb--renders-HTML-as-plain-text-chromium\\test-failed-3.png"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "D:\\Future\\Millinium\\Project\\Skill-Swap\\test-results\\skillswap-SkillSwap-Full-E-6a3eb--renders-HTML-as-plain-text-chromium\\error-context.md"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "D:\\Future\\Millinium\\Project\\Skill-Swap\\test-results\\skillswap-SkillSwap-Full-E-6a3eb--renders-HTML-as-plain-text-chromium\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\Future\\Millinium\\Project\\Skill-Swap\\test-results\\skillswap-SkillSwap-Full-E-6a3eb--renders-HTML-as-plain-text-chromium\\trace.zip"
-                        }
-                      ],
-                      "errorLocation": {
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-ab2e51f247ad28541e4f",
+              "file": "skillswap.spec.ts",
+              "line": 104,
+              "column": 3
+            },
+            {
+              "title": "2. Public pages (/browse, /how-it-works, /u/[username]) load without login and leak no PII",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
                         "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
-                        "column": 69,
-                        "line": 401
+                        "line": 63,
+                        "column": 15
                       }
                     }
                   ],
-                  "status": "unexpected"
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2507,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:03:56.678Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-bfaa4736a75be0d43392",
+              "file": "skillswap.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "3. Signed-out protected routes redirect to /login (and /admin returns 404 or redirects)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 950,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:03:59.224Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-b608d514d3af9d1a42ec",
+              "file": "skillswap.spec.ts",
+              "line": 163,
+              "column": 3
+            },
+            {
+              "title": "4. Teacher and Learner sign up, complete onboarding, reach /dashboard and see welcome credits",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13451,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:04:00.213Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-9a8ee46bd3c08862375a",
+              "file": "skillswap.spec.ts",
+              "line": 182,
+              "column": 3
+            },
+            {
+              "title": "5. Teacher creates an offering; it appears on /browse and Area, category, and search filters work",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6683,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:04:13.693Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-9e8eada85fd624123798",
+              "file": "skillswap.spec.ts",
+              "line": 200,
+              "column": 3
+            },
+            {
+              "title": "6. Learner requests a booking; balance drops by session_cost; 0-balance learner cannot request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14748,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:04:20.406Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-5eccf25a7acb793600c8",
+              "file": "skillswap.spec.ts",
+              "line": 241,
+              "column": 3
+            },
+            {
+              "title": "7. Teacher sees request (badge updates live without refresh) and accepts; Learner sees Accepted live",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4941,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:04:35.184Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-f367b543be55cef49f48",
+              "file": "skillswap.spec.ts",
+              "line": 296,
+              "column": 3
+            },
+            {
+              "title": "8. Decline and cancel paths refund the learner exactly once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13103,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:04:40.157Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-87780a4d4d472714c122",
+              "file": "skillswap.spec.ts",
+              "line": 323,
+              "column": 3
+            },
+            {
+              "title": "9. Session room chat works live in both directions without reload and renders HTML as plain text",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5285,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:04:53.293Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
                 }
               ],
               "id": "1972b6471fb47e259fdd-17109e7aaec1cee60ffe",
               "file": "skillswap.spec.ts",
               "line": 397,
+              "column": 3
+            },
+            {
+              "title": "10. Third user cannot open the session room and cannot read its messages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1006,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:04:58.638Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-1e33a19a0bc15be108ac",
+              "file": "skillswap.spec.ts",
+              "line": 425,
+              "column": 3
+            },
+            {
+              "title": "11. Join video call opens Jitsi URL, custom meeting link validation & fallback work, and Jitsi prejoin tested",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17617,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:04:59.684Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-58ad3181ff186d48f26d",
+              "file": "skillswap.spec.ts",
+              "line": 432,
+              "column": 3
+            },
+            {
+              "title": "12. Both confirm completion; teacher gains +1 credit, learner unchanged, idempotent on reload/double-click",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7298,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:17.349Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-731b7094c6debd7e3d55",
+              "file": "skillswap.spec.ts",
+              "line": 502,
+              "column": 3
+            },
+            {
+              "title": "13. Both leave a rating; shows on teacher public profile; duplicate review rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5895,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:24.696Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-8d8ac01155e0f3fa5b43",
+              "file": "skillswap.spec.ts",
+              "line": 533,
+              "column": 3
+            },
+            {
+              "title": "14. Learner cannot read another user's credit_ledger, bookings, messages, or profile_private rows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1503,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:30.625Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-c37f23cb0058e9af3d70",
+              "file": "skillswap.spec.ts",
+              "line": 567,
+              "column": 3
+            },
+            {
+              "title": "15. Learner cannot insert into credit_ledger, update bookings.status directly, or set profiles.role = admin",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 921,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:32.169Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-d6543882d59b67671331",
+              "file": "skillswap.spec.ts",
+              "line": 607,
+              "column": 3
+            },
+            {
+              "title": "16. Banned user cannot log in",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3789,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:33.134Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-facb35373bcf426076e2",
+              "file": "skillswap.spec.ts",
+              "line": 632,
+              "column": 3
+            },
+            {
+              "title": "17. Normal user gets 404 on /admin; Admin can open admin pages and adjust credits (skipped if no creds)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "E2E_ADMIN_EMAIL / E2E_ADMIN_PASSWORD not set",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 669,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1415,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:36.956Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "E2E_ADMIN_EMAIL / E2E_ADMIN_PASSWORD not set",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 669,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-1f698451e5085950347f",
+              "file": "skillswap.spec.ts",
+              "line": 661,
+              "column": 3
+            },
+            {
+              "title": "18. Measure navigation times for /browse, /dashboard, /bookings, and /session/[bookingId]",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4763,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:38.418Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-50e80ba280172959c43a",
+              "file": "skillswap.spec.ts",
+              "line": 687,
+              "column": 3
+            },
+            {
+              "title": "19. Phone viewport (390x844) has no horizontal overflow on key pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8075,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:43.223Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-8750c05187d3fc046693",
+              "file": "skillswap.spec.ts",
+              "line": 702,
+              "column": 3
+            },
+            {
+              "title": "20. Zero uncaught page errors or 5xx server errors across all tests",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                        "line": 63,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:51.355Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Future\\Millinium\\Project\\Skill-Swap\\tests\\e2e\\skillswap.spec.ts",
+                            "line": 63,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1972b6471fb47e259fdd-80e47d7f17233a2f72d1",
+              "file": "skillswap.spec.ts",
+              "line": 724,
               "column": 3
             }
           ]
@@ -239,11 +1188,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-28T16:39:27.205Z",
-    "duration": 21784.043999999998,
-    "expected": 0,
-    "skipped": 0,
-    "unexpected": 1,
+    "startTime": "2026-11-28T18:03:53.454Z",
+    "duration": 118758.51599999999,
+    "expected": 19,
+    "skipped": 1,
+    "unexpected": 0,
     "flaky": 0
   }
 }
