@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-shadow: var(--primary-shadow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --background: #D3F2E9;
+  --foreground: #0B3B3A;
+  --card: #FFFFFF;
+  --card-foreground: #0B3B3A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B3B3A;
+  --primary: #0A7B79;
+  --primary-foreground: #FFFFFF;
+  --primary-shadow: #065453;
+  --secondary: #E7F8F3;
+  --secondary-foreground: #0B3B3A;
+  --muted: #7CA8A1;
+  --muted-foreground: #0B3B3A;
+  --accent: #E7F8F3;
+  --accent-foreground: #0B3B3A;
+  --highlight: #F4A363;
+  --highlight-foreground: #0B3B3A;
+  --destructive: #DB767D;
+  --destructive-foreground: #0B3B3A;
+  --border: #7CA8A1;
+  --input: #7CA8A1;
+  --ring: #0A7B79;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border/50 outline-ring;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight text-foreground;
+  }
+
+  a {
+    @apply text-primary underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
