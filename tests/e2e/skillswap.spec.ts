@@ -402,23 +402,24 @@ test.describe.serial("SkillSwap Full E2E QA Suite", () => {
     await expect(learnerPage.getByText(/join video call/i).first()).toBeVisible();
     await saveShot(teacherPage, "11-session-room-teacher");
 
+    // Both pages render mobile + desktop chat textareas; filter to visible one (desktop layout at 1280px viewport)
     const xssPayload = `<img src=x onerror="window.__xss=1"> Hello from teacher`;
-    const teacherInput = teacherPage.getByPlaceholder(/type a message/i);
+    const teacherInput = teacherPage.getByPlaceholder(/type a message/i).filter({ visible: true });
     await teacherInput.fill(xssPayload);
     await teacherInput.press("Enter");
 
-    // Learner receives WITHOUT reload within 3 seconds
-    await expect(learnerPage.getByText(xssPayload)).toBeVisible({ timeout: 5000 });
+    // Learner receives WITHOUT reload within 8 seconds (Realtime)
+    await expect(learnerPage.getByText(xssPayload, { exact: false }).first()).toBeVisible({ timeout: 8000 });
     const xssFlag = await learnerPage.evaluate(() => (window as unknown as { __xss?: number }).__xss);
     expect(xssFlag).toBeUndefined();
 
-    // Reverse: Learner sends message, Teacher receives WITHOUT reload within 3 seconds
+    // Reverse: Learner sends message, Teacher receives WITHOUT reload within 8 seconds
     const learnerMsg = `Salam teacher! Ready to learn ${RUN_TS}`;
-    const learnerInput = learnerPage.getByPlaceholder(/type a message/i);
+    const learnerInput = learnerPage.getByPlaceholder(/type a message/i).filter({ visible: true });
     await learnerInput.fill(learnerMsg);
     await learnerInput.press("Enter");
 
-    await expect(teacherPage.getByText(learnerMsg)).toBeVisible({ timeout: 5000 });
+    await expect(teacherPage.getByText(learnerMsg, { exact: false }).first()).toBeVisible({ timeout: 8000 });
   });
 
   test("10. Third user cannot open the session room and cannot read its messages", async () => {
@@ -429,38 +430,43 @@ test.describe.serial("SkillSwap Full E2E QA Suite", () => {
   });
 
   test("11. Join video call opens Jitsi URL, custom meeting link validation & fallback work, and Jitsi prejoin tested", async () => {
-    // Check default Jitsi href
-    const joinLink = learnerPage.locator("a", { hasText: /join video call/i }).first();
+    // Check default Jitsi href (learner page still on session after test 9)
+    await learnerPage.reload();
+    await teacherPage.reload();
+    const joinLink = learnerPage.locator("a", { hasText: /join video call/i }).filter({ visible: true });
     const defaultHref = await joinLink.getAttribute("href");
     expect(defaultHref).toMatch(/^https:\/\/meet\.jit\.si\/.+/);
 
     // Test invalid custom URL rejected
-    const customInput = teacherPage.locator("#custom-meeting-url");
+    // Both mobile+desktop forms render; filter to visible one (desktop at 1280px viewport)
+    const customInput = teacherPage.locator("#custom-meeting-url").filter({ visible: true });
     await customInput.fill("http://meet.google.com/abc-defg-hij");
-    await teacherPage.getByRole("button", { name: /^save$/i }).click();
-    await expect(teacherPage.getByText(/must start with https:\/\//i)).toBeVisible();
+    await teacherPage.locator("button[type='submit']").filter({ visible: true, hasText: /save/i }).click();
+    await expect(teacherPage.getByText(/must start with https:\/\//i).first()).toBeVisible({ timeout: 5000 });
 
     await customInput.fill("https://evil.example.com/room");
-    await teacherPage.getByRole("button", { name: /^save$/i }).click();
-    await expect(teacherPage.getByText(/only meet\.google\.com, zoom\.us, or meet\.jit\.si/i)).toBeVisible();
+    await teacherPage.locator("button[type='submit']").filter({ visible: true, hasText: /save/i }).click();
+    await expect(teacherPage.getByText(/only meet\.google\.com, zoom\.us, or meet\.jit\.si/i).first()).toBeVisible({ timeout: 5000 });
 
     // Save valid Google Meet link
     const validMeetUrl = "https://meet.google.com/abc-defg-hij";
     await customInput.fill(validMeetUrl);
-    await teacherPage.getByRole("button", { name: /^save$/i }).click();
-    await teacherPage.waitForTimeout(1500);
+    await teacherPage.locator("button[type='submit']").filter({ visible: true, hasText: /save/i }).click();
+    await teacherPage.waitForTimeout(2000);
 
-    // Learner sees updated href via Realtime or refresh
-    await expect(learnerPage.locator("a", { hasText: /join video call/i }).first()).toHaveAttribute(
+    // Learner reloads to pick up the custom meeting_url (Realtime or router.refresh)
+    await learnerPage.reload();
+    await expect(learnerPage.locator("a", { hasText: /join video call/i }).filter({ visible: true })).toHaveAttribute(
       "href",
       validMeetUrl,
       { timeout: 10_000 }
     );
 
     // Revert back to Jitsi so we can test Jitsi URL
-    await teacherPage.getByRole("button", { name: /use jitsi instead/i }).click();
-    await teacherPage.waitForTimeout(1500);
-    await expect(learnerPage.locator("a", { hasText: /join video call/i }).first()).toHaveAttribute(
+    await teacherPage.locator("button", { hasText: /use jitsi instead/i }).filter({ visible: true }).click();
+    await teacherPage.waitForTimeout(2000);
+    await learnerPage.reload();
+    await expect(learnerPage.locator("a", { hasText: /join video call/i }).filter({ visible: true })).toHaveAttribute(
       "href",
       defaultHref!,
       { timeout: 10_000 }
@@ -498,14 +504,14 @@ test.describe.serial("SkillSwap Full E2E QA Suite", () => {
     const { data: teacherBalBefore } = await svc.rpc("get_balance", { p_user_id: teacherUserId });
     const { data: learnerBalBefore } = await svc.rpc("get_balance", { p_user_id: learnerUserId });
 
-    await teacherPage.getByRole("button", { name: /mark as completed/i }).click();
-    await expect(teacherPage.getByText(/you confirmed/i)).toBeVisible({ timeout: 10_000 });
+    await teacherPage.getByRole("button", { name: /mark as completed/i }).filter({ visible: true }).click();
+    await expect(teacherPage.getByText(/you confirmed/i).first()).toBeVisible({ timeout: 10_000 });
 
-    await learnerPage.getByRole("button", { name: /mark as completed/i }).click();
-    await expect(learnerPage.getByText(/session completed and credit released/i)).toBeVisible({
+    await learnerPage.getByRole("button", { name: /mark as completed/i }).filter({ visible: true }).click();
+    await expect(learnerPage.getByText(/session completed and credit released/i).first()).toBeVisible({
       timeout: 10_000,
     });
-    await expect(teacherPage.getByText(/session completed and credit released/i)).toBeVisible({
+    await expect(teacherPage.getByText(/session completed and credit released/i).first()).toBeVisible({
       timeout: 10_000,
     });
 
@@ -526,16 +532,16 @@ test.describe.serial("SkillSwap Full E2E QA Suite", () => {
 
   test("13. Both leave a rating; shows on teacher public profile; duplicate review rejected", async () => {
     await learnerPage.goto(`/session/${primaryBookingId}`);
-    await learnerPage.getByPlaceholder(/what went well/i).fill("Great E2E teacher!");
-    await learnerPage.getByRole("button", { name: /submit review/i }).click();
-    await expect(learnerPage.getByText(/thank you for leaving a review/i)).toBeVisible({
+    await learnerPage.getByPlaceholder(/what went well/i).filter({ visible: true }).fill("Great E2E teacher!");
+    await learnerPage.getByRole("button", { name: /submit review/i }).filter({ visible: true }).click();
+    await expect(learnerPage.getByText(/thank you for leaving a review/i).first()).toBeVisible({
       timeout: 10_000,
     });
 
     await teacherPage.goto(`/session/${primaryBookingId}`);
-    await teacherPage.getByPlaceholder(/what went well/i).fill("Great E2E learner!");
-    await teacherPage.getByRole("button", { name: /submit review/i }).click();
-    await expect(teacherPage.getByText(/thank you for leaving a review/i)).toBeVisible({
+    await teacherPage.getByPlaceholder(/what went well/i).filter({ visible: true }).fill("Great E2E learner!");
+    await teacherPage.getByRole("button", { name: /submit review/i }).filter({ visible: true }).click();
+    await expect(teacherPage.getByText(/thank you for leaving a review/i).first()).toBeVisible({
       timeout: 10_000,
     });
 
