@@ -83,9 +83,18 @@ export function OfferingForm({
 
   async function onSubmit(values: OfferingValues) {
     const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      toast.error("You must be signed in to create an offering.");
+      return;
+    }
 
     if (mode === "create") {
       const { error } = await supabase.from("offerings").insert({
+        teacher_id: user.id,
         skill_id: values.skillId,
         title: values.title,
         description: values.description || null,

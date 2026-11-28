@@ -13,7 +13,7 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error(error);
+    console.error("[GLOBAL ERROR BOUNDARY]", error);
   }, [error]);
 
   return (
@@ -24,8 +24,11 @@ export default function Error({
         </CardHeader>
         <CardContent className="space-y-5">
           <p className="text-sm text-foreground/80">
-            An unexpected error occurred. You can try again or return to the home page.
+            {error.message || "An unexpected error occurred."}
           </p>
+          {error.digest && (
+            <p className="text-xs text-muted-foreground">Digest: {error.digest}</p>
+          )}
           <div className="flex flex-wrap justify-center gap-3">
             <Button onClick={() => reset()}>Try again</Button>
             <Link href="/" className="no-underline">

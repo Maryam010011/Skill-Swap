@@ -78,9 +78,10 @@ export function SessionChat({
 
   React.useEffect(() => {
     const supabase = createClient();
+    const chanId = `session-messages-${bookingId}-${Math.random().toString(36).slice(2, 8)}`;
 
     const channel = supabase
-      .channel(`session-messages-${bookingId}`)
+      .channel(chanId)
       .on(
         "postgres_changes",
         {
